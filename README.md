@@ -1,10 +1,22 @@
-# LIQUID CHROME 2.0 · Spicetify
+<div align="center">
 
-A premium dark-metal / iridescent-glass Spotify theme with a **working** real-time appearance studio. MIT license.
+# LIQUID CHROME
+
+**A new material language for Spotify.**
+
+Metallic surfaces, iridescent glass, refined motion, and a live appearance studio.
+
+[Installation](#installation) · [Customization](#customization) · [Troubleshooting](#troubleshooting) · [Source](https://github.com/Tuguldurs526/liquid-glass-spicetify)
+
+![Liquid Chrome desktop preview](screenshots/desktop.png)
+
+</div>
+
+> **Version 2.0.** Preview screenshots use a simulated Spotify interface; actual desktop compatibility depends on the Spotify/Spicetify version.
 
 > Browser screenshots are from a simulated Spotify interface. Real Spotify Desktop compatibility depends on the client version and the selectors it ships with.
 
-## What's fixed in 2.0
+## Why 2.0
 
 The v1 controls UI could load separately from the theme CSS when installed from Marketplace, so settings could appear to save without altering the Spotify surface. v2 includes a **self-contained, CSS-injecting controls extension**, with the same engine in the optional `theme.js`. Both read and write the same settings key. If both are loaded, an initialization guard prevents duplicates.
 
@@ -21,7 +33,9 @@ All sliders now modify variables directly used by Spotify UI selectors. The exte
 - `LIQUID_CHROME_PREVIEW.html` — single-file portable preview.
 - `tests/` — browser tests for settings, persistence, computed CSS and extension-only fallback.
 
-## INSTALLATION — manually on Windows
+## Installation
+
+### Manual setup (Windows)
 
 1. Copy the **entire** `LiquidChrome` folder into `%APPDATA%\spicetify\Themes\`. The folder must directly contain `color.ini`, `user.css` and `theme.js`.
 2. In PowerShell run:
@@ -36,7 +50,7 @@ spicetify apply
 
 **Do not enable both an old v1 customization extension and v2.** Remove the old `LiquidChrome-Controls.js` installation first and install the v2 one instead. The v2 `theme.js` and v2 extension can coexist, but only one is needed.
 
-## INSTALLATION — from Marketplace
+### Spicetify Marketplace
 
 The theme and controls can appear as two Marketplace entries:
 
@@ -46,7 +60,7 @@ The theme and controls can appear as two Marketplace entries:
 
 Installing the *theme alone* does not guarantee Marketplace will inject `theme.js`. That's why the **Studio controls extension** is published separately. Conversely, Studio can inject a complete theme CSS fallback and work independently, but the named color schemes require the theme package.
 
-## Settings
+## Customization
 
 | Control | What it changes |
 |---|---|
@@ -66,7 +80,7 @@ Settings save automatically in localStorage under `liquidchrome:settings:v2`; co
 
 **Album-reactive color** relies on Spicetify's official `colorExtractor` wrapper. It applies an album-color accent rather than redrawing the entire theme, which avoids text contrast disasters. If the track doesn't have a suitable palette, the custom accent remains as fallback.
 
-## Troubleshooting / proving your settings really applied
+## Troubleshooting
 
 Make sure the correct theme and extension are enabled. Then enable Spotify Developer Tools (Spicetify `spicetify enable-devtools`) and open the console, and check:
 
